@@ -36,6 +36,28 @@ Then bootstrap your world model:
 | `wm_scaffold` | Bootstrap a new world model |
 | `wm_index` | Regenerate INDEX.md files |
 
+## Use the MCP tools with goose
+
+The tools ship as a stdio MCP server in `mcp/`. To add them to goose, set
+`WM_REPO_DIR` to your world model and register the server as an extension in
+`~/.config/goose/config.yaml`:
+
+```yaml
+extensions:
+  world-model:
+    enabled: true
+    type: stdio
+    name: world-model
+    cmd: uv
+    args: [run, --project, /path/to/world-model/mcp, mcp_world_model]
+    envs:
+      WM_REPO_DIR: /path/to/your/world-model
+    timeout: 300
+```
+
+The server exposes `wm_query`, `wm_read`, `wm_search`, `wm_health`, `wm_scaffold`
+and `wm_index`. Any MCP client can use the same command.
+
 ## Files
 
 - `SKILL.md` - Full convention and usage instructions
